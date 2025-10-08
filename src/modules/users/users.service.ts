@@ -27,4 +27,18 @@ export class UsersService {
     const { password, ...rest } = saved;
     return rest;
   }
+
+  async findByEmailWithPassword(email: string) {
+    return this.repo
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .where('user.email = :email', { email })
+      .getOne();
+  }
+
+  async findById(id: number) {
+    return this.repo.findOne({
+      where: { id }
+    });
+  }
 }
