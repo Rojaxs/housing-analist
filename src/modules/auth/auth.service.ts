@@ -21,10 +21,10 @@ export class AuthService {
     const user = await this.usersService.findByEmailWithPassword(email);
     if (!user) throw new UnauthorizedException('Credenciais inválidas');
 
-    const checkPassword = await bcrypt.compare(password, user.password);
+    const checkPassword = await bcrypt.compare(password, user.senha);
     if (!checkPassword) throw new UnauthorizedException('Credenciais inválidas');
 
-    const { password: _, ...safe } = user;
+    const { senha: _, ...safe } = user;
     console.log(password);
     return safe;
   }

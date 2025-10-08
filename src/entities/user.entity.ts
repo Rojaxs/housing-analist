@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, Unique } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
 @Entity('users')
 
@@ -7,11 +7,11 @@ export class User {
   id: number;
 
   @Column({ length: 120 })
-  name: string;
+  nome: string;
 
   @Column({ unique: true })
   email: string;
 
   @Column({ select: false })
-  password: string;
+  senha: string;
 }

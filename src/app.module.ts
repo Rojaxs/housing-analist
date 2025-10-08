@@ -3,6 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { EmpreendimentosModule } from './modules/empreendimentos/empreendimentos.module';
+import { UnidadesModule } from './modules/unidades/unidades.module';
 
 @Module({
   imports: [
@@ -22,6 +24,8 @@ import { AuthModule } from './modules/auth/auth.module';
     }),
     UsersModule,
     AuthModule,
+    EmpreendimentosModule,
+    UnidadesModule
     
   ],
 })

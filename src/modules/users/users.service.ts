@@ -18,13 +18,13 @@ export class UsersService {
     const hash = await bcrypt.hash(dto.password, 12);
 
     const user = this.repo.create({
-      name: dto.name,
+      nome: dto.name,
       email: dto.email,
-      password: hash,
+      senha: hash,
     });
     const saved = await this.repo.save(user);
 
-    const { password, ...rest } = saved;
+    const { senha, ...rest } = saved;
     return rest;
   }
 
