@@ -53,6 +53,8 @@ DB_DATABASE=housing_analist
 JWT_SECRET=troque-este-segredo
 DB_SYNCHRONIZE=false
 DB_LOGGING=false
+```
+---
 
 ## Como rodar com Docker Compose
 
@@ -61,4 +63,39 @@ $ docker compose up -d --build
 # API: http://localhost:3000 | Swagger: /docs
 # MySQL exposto em 3307 (ajuste no compose se necessário)
 ```
+---
+
+## Migrações (TypeORM)
+```bash
+# gerar (exemplo de nome da migração)
+$ npm run migration:generate -- src/migrations/Init
+
+# rodar
+$ npm run migration:run
+```
+---
+
+## Testes
+```bash
+$ npm run test:e2e
+```
+---
+
+## Estrutura
+```bash
+src/
+  entities/           # User, Empreendimento, Unidade, Favorito
+  modules/
+    auth/             # register/login/me + JWT strategy/guard
+    unidades/         # listagem/detalhe + filtros/paginação
+    favoritos/        # add/remove/list usuario
+    relatorios/       # agregações por status e cidade
+  main.ts             # bootstrap + Swagger
+  app.module.ts
+migrations/           # migrations TypeORM
+test/                 # E2E + setup (Testcontainers)
+docker-compose.yml
+Dockerfile
+```
+
 
