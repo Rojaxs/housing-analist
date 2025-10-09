@@ -7,11 +7,10 @@ import {
   TableIndex,
 } from 'typeorm';
 
-export class InitEmpty1759964156336 implements MigrationInterface {
-
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.createTable(
-        new Table({
+export class InitEmpty1779964156336 implements MigrationInterface {
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.createTable(
+      new Table({
         name: 'favoritos',
         columns: [
           {
@@ -33,11 +32,12 @@ export class InitEmpty1759964156336 implements MigrationInterface {
       true,
     );
 
-    await queryRunner.createUniqueConstraint(
+    await queryRunner.createIndex(
       'favoritos',
-      new TableUnique({
+      new TableIndex({
         name: 'UQ_favoritos_user_unidade',
         columnNames: ['userId', 'unidadeId'],
+        isUnique: true,
       }),
     );
 
@@ -75,10 +75,7 @@ export class InitEmpty1759964156336 implements MigrationInterface {
         onUpdate: 'CASCADE',
       }),
     ]);
+  }
 
-    }
-
-    public async down(queryRunner: QueryRunner): Promise<void> {
-    }
-
+  public async down(queryRunner: QueryRunner): Promise<void> {}
 }

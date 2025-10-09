@@ -22,6 +22,7 @@ import { RelatoriosModule } from './modules/relatorios/relatorios.module';
       database: process.env.DB_DATABASE,
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: process.env.DB_SYNCHRONIZE === 'true',
+      dropSchema: process.env.DB_DROP_SCHEMA === 'true',
       logging: process.env.DB_LOGGING === 'true',
     }),
     UsersModule,
