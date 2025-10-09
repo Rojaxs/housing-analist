@@ -1,7 +1,7 @@
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
+import * as bcrypt from 'bcryptjs';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto';
 
@@ -17,7 +17,7 @@ export class AuthService {
   }
 
   async validateUser(email: string, password: string) {
-    const user = await this.usersService.findByEmailWithPassword(email);
+    const user = await this.usersService.findByEmail(email);
     if (!user) throw new UnauthorizedException('Credenciais inválidas');
 
     const checkPassword = await bcrypt.compare(password, user.senha);
