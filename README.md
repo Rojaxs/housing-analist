@@ -5,7 +5,7 @@ API do teste técnico “HousingAnalist”. Fornece autenticação JWT, listagem
 ## Tecnologias
 - **NestJS**
 - **TypeORM** com **MySQL**
-- **Swagger/OpenAPI** (`/docs`)
+- **Swagger/OpenAPI** (`/doc`)
 - **JWT** (login/me) e **bcryptjs**
 - **Jest + Supertest** (E2E) com **Testcontainers** para MySQL
 - **Dockerfile** + **docker-compose**
@@ -46,7 +46,7 @@ Crie um arquivo `.env` na raiz:
 ```env
 # Banco
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=3307
 DB_USERNAME=admin
 DB_PASSWORD=admin
 DB_DATABASE=housing_analist
