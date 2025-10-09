@@ -27,6 +27,8 @@ API do teste técnico “HousingAnalist”. Fornece autenticação JWT, listagem
 - **Relatórios**
   - `GET /relatorios/contagem-por-status` → `{ DISPONIVEL, RESERVADO, VENDIDO }`
   - `GET /relatorios/por-cidade` → `[{ cidade, total }]`
+- **Swagger**
+  - `/doc`
 
 ---
 
