@@ -29,8 +29,7 @@ import { RelatoriosModule } from './modules/relatorios/relatorios.module';
     EmpreendimentosModule,
     UnidadesModule,
     FavoritosModule,
-    RelatoriosModule
-    
+    RelatoriosModule,
   ],
 })
 export class AppModule {}

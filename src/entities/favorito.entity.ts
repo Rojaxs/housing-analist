@@ -5,7 +5,7 @@ import { User } from './user.entity';
 import { Unidade } from './unidade.entity';
 
 @Entity('favoritos')
-@Unique(['userId', 'unidadeId']) // impede duplicados do mesmo user na mesma unidade
+@Unique(['userId', 'unidadeId'])
 export class Favorito {
   @PrimaryGeneratedColumn()
   id: number;

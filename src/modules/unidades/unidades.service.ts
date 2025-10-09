@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Empreendimento } from '../../entities/empreendimento.entity';
 import { Unidade } from '../../entities/unidade.entity';
@@ -10,11 +14,14 @@ import { ListUnidadesDto } from './dto/list-unidades.dto';
 export class UnidadesService {
   constructor(
     @InjectRepository(Unidade) private readonly unidades: Repository<Unidade>,
-    @InjectRepository(Empreendimento) private readonly emps: Repository<Empreendimento>,
+    @InjectRepository(Empreendimento)
+    private readonly emps: Repository<Empreendimento>,
   ) {}
 
   async create(dto: CreateUnidadeDto) {
-    const emp = await this.emps.findOne({ where: { id: dto.empreendimentoId } });
+    const emp = await this.emps.findOne({
+      where: { id: dto.empreendimentoId },
+    });
     if (!emp) throw new BadRequestException('Empreendimento não encontrado');
 
     const model = this.unidades.create({
@@ -38,12 +45,13 @@ export class UnidadesService {
     if (status) qb.andWhere('u.status = :status', { status });
     if (precoMin) qb.andWhere('u.preco >= :precoMin', { precoMin });
     if (precoMax) qb.andWhere('u.preco <= :precoMax', { precoMax });
-    if (empreendimentoId) qb.andWhere('u.empreendimentoId = :empreendimentoId', { empreendimentoId });
+    if (empreendimentoId)
+      qb.andWhere('u.empreendimentoId = :empreendimentoId', {
+        empreendimentoId,
+      });
     if (cidade) qb.andWhere('e.cidade = :cidade', { cidade });
 
-    qb.orderBy('u.preco', order)
-      .skip(skip)
-      .take(limit);
+    qb.orderBy('u.preco', order).skip(skip).take(limit);
 
     const [data, total] = await qb.getManyAndCount();
 
@@ -56,9 +64,9 @@ export class UnidadesService {
     };
   }
 
-  async findById(id: number){
-    const unit = await this.unidades.findOne({ where: { id }})
+  async findById(id: number) {
+    const unit = await this.unidades.findOne({ where: { id } });
     if (!unit) throw new NotFoundException('Unidade não encontrada');
-    return unit
+    return unit;
   }
 }

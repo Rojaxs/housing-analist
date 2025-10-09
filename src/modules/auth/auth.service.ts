@@ -17,12 +17,12 @@ export class AuthService {
   }
 
   async validateUser(email: string, password: string) {
-    
     const user = await this.usersService.findByEmailWithPassword(email);
     if (!user) throw new UnauthorizedException('Credenciais inválidas');
 
     const checkPassword = await bcrypt.compare(password, user.senha);
-    if (!checkPassword) throw new UnauthorizedException('Credenciais inválidas');
+    if (!checkPassword)
+      throw new UnauthorizedException('Credenciais inválidas');
 
     const { senha: _, ...safe } = user;
     return safe;

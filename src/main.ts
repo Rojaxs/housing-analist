@@ -9,13 +9,14 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
   const config = new DocumentBuilder()
-  .setTitle('HousingAnalist API')
-  .setDescription('API do teste técnico')
-  .setVersion('1.0')
-  .addBearerAuth()
-  .build();
+    .setTitle('HousingAnalist API')
+    .setDescription('API do teste técnico')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
 
   const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('doc', app, document);
 
   await app.listen(3000);
 }
