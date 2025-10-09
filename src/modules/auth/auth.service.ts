@@ -25,12 +25,11 @@ export class AuthService {
     if (!checkPassword) throw new UnauthorizedException('Credenciais inválidas');
 
     const { senha: _, ...safe } = user;
-    console.log(password);
     return safe;
   }
 
   async login(dto: LoginDto) {
-    const user = await this.validateUser(dto.email, dto.password);
+    const user = await this.validateUser(dto.email, dto.senha);
     const payload = { sub: user.id, email: user.email };
     const access_token = await this.jwt.signAsync(payload);
     return { access_token, user };

@@ -15,7 +15,6 @@ export class UnidadesController {
     return this.service.create(dto);
   }
 
-  // GET /unidades?page&limit&order&status&precoMin&precoMax&cidade&empreendimentoId
   @Get()
   @ApiQuery({ name: 'status', required: false, enum: ['DISPONIVEL','RESERVADO','VENDIDO'] })
   @ApiQuery({ name: 'precoMin', required: false, type: Number })

@@ -15,7 +15,7 @@ export class UsersService {
     const existing = await this.repo.findOne({ where: { email: dto.email } });
     if (existing) throw new ConflictException('E-mail já cadastrado');
 
-    const hash = await bcrypt.hash(dto.password, 12);
+    const hash = await bcrypt.hash(dto.senha, 12);
 
     const user = this.repo.create({
       nome: dto.name,
@@ -31,7 +31,7 @@ export class UsersService {
   async findByEmailWithPassword(email: string) {
     return this.repo
       .createQueryBuilder('user')
-      .addSelect('user.password')
+      .addSelect('user.senha')
       .where('user.email = :email', { email })
       .getOne();
   }

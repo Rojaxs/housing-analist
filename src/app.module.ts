@@ -5,6 +5,7 @@ import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { EmpreendimentosModule } from './modules/empreendimentos/empreendimentos.module';
 import { UnidadesModule } from './modules/unidades/unidades.module';
+import { FavoritosModule } from './modules/favoritos/favoritos.module';
 
 @Module({
   imports: [
@@ -25,7 +26,8 @@ import { UnidadesModule } from './modules/unidades/unidades.module';
     UsersModule,
     AuthModule,
     EmpreendimentosModule,
-    UnidadesModule
+    UnidadesModule,
+    FavoritosModule
     
   ],
 })

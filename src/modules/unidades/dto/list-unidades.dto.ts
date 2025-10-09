@@ -27,7 +27,6 @@ export class ListUnidadesDto {
   @Min(1)
   empreendimentoId?: number;
 
-  // paginação
   @IsOptional()
   @Type(() => Number)
   @IsInt()
