@@ -55,7 +55,7 @@ export class AuthController {
     content: CreateUserExample,
   })
   async me(@Req() req: any) {
-    const userId = req.user.sub;
+    const userId: number = req.user.sub;
     const user = await this.usersService.findById(userId);
     return user;
   }

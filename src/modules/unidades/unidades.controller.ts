@@ -46,8 +46,13 @@ export class UnidadesController {
   @HttpCode(HttpStatus.OK)
   @ApiOkResponse({ description: 'Unidade atualizada', content: UnidadeExample })
   @ApiNotFoundResponse({ description: 'Unidade não encontrada' })
-  @ApiBadRequestResponse({ description: 'Dados inválidos (ex.: empreendimentoId inexistente)'})
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateUnidadePutDto) {
+  @ApiBadRequestResponse({
+    description: 'Dados inválidos (ex.: empreendimentoId inexistente)',
+  })
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateUnidadePutDto,
+  ) {
     return this.service.update(id, dto);
   }
 

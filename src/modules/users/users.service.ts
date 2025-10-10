@@ -38,7 +38,7 @@ export class UsersService {
 
   async findById(id: number) {
     return this.repo.findOne({
-      where: { id }
+      where: { id },
     });
   }
 }

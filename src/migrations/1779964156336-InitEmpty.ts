@@ -3,7 +3,6 @@ import {
   QueryRunner,
   Table,
   TableForeignKey,
-  TableUnique,
   TableIndex,
 } from 'typeorm';
 

@@ -1,4 +1,10 @@
-import { IsEnum, IsInt, IsNotEmpty, IsNumberString, Length } from 'class-validator';
+import {
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsNumberString,
+  Length,
+} from 'class-validator';
 import { StatusUnidade } from '../../../entities/unidade.entity';
 import { ApiProperty } from '@nestjs/swagger';
 

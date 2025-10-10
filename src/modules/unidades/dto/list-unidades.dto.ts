@@ -1,4 +1,11 @@
-import { IsEnum, IsInt, IsOptional, IsPositive, IsString, Min } from 'class-validator';
+import {
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsPositive,
+  IsString,
+  Min,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { StatusUnidade } from '../../../entities/unidade.entity';
 import { ApiProperty } from '@nestjs/swagger';

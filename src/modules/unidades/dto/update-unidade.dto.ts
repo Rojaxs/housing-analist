@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsNumberString, IsString, Length, Min } from 'class-validator';
+import {
+  IsEnum,
+  IsInt,
+  IsNumberString,
+  IsString,
+  Length,
+  Min,
+} from 'class-validator';
 import { StatusUnidade } from 'src/entities/unidade.entity';
 
 export class UpdateUnidadePutDto {

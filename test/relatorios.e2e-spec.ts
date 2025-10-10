@@ -27,7 +27,10 @@ describe('Relatórios E2E', () => {
     expect(Array.isArray(res.body)).toBe(true);
     if (res.body.length) {
       expect(res.body[0]).toEqual(
-        expect.objectContaining({ cidade: expect.any(String), total: expect.any(Number) }),
+        expect.objectContaining({
+          cidade: expect.any(String),
+          total: expect.any(Number),
+        }),
       );
     }
   });

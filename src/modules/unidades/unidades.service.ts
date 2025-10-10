@@ -39,7 +39,10 @@ export class UnidadesService {
     try {
       return await this.repo.save(entity);
     } catch (e: any) {
-      if (e?.code === 'ER_NO_REFERENCED_ROW_2' || e?.code === 'ER_ROW_IS_REFERENCED_2') {
+      if (
+        e?.code === 'ER_NO_REFERENCED_ROW_2' ||
+        e?.code === 'ER_ROW_IS_REFERENCED_2'
+      ) {
         throw new BadRequestException('empreendimentoId inválido.');
       }
       throw e;

@@ -9,23 +9,33 @@ describe('Unidades E2E', () => {
   let app: INestApplication;
   let ds: DataSource;
   let empId: number;
-  let emp2Id: number; 
+  let emp2Id: number;
   let unidadeId: number;
 
   beforeAll(async () => {
     app = await createTestApp();
     ds = app.get(DataSource);
 
-    const emp = await ds.getRepository(Empreendimento).save({ nome: 'Residencial X', cidade: 'Caxias do Sul', uf: 'RS' });
+    const emp = await ds
+      .getRepository(Empreendimento)
+      .save({ nome: 'Residencial X', cidade: 'Caxias do Sul', uf: 'RS' });
     empId = emp.id;
     const unidade = await ds.getRepository(Unidade).save({
-      empreendimentoId: empId, torre: 'A', numero: '101',
-      area_privativa: '62.43', preco: '450000.00', status: StatusUnidade.DISPONIVEL
+      empreendimentoId: empId,
+      torre: 'A',
+      numero: '101',
+      area_privativa: '62.43',
+      preco: '450000.00',
+      status: StatusUnidade.DISPONIVEL,
     });
     unidadeId = unidade.id;
     await ds.getRepository(Unidade).save({
-      empreendimentoId: empId, torre: 'A', numero: '102',
-      area_privativa: '82.43', preco: '600000.00', status: StatusUnidade.RESERVADO
+      empreendimentoId: empId,
+      torre: 'A',
+      numero: '102',
+      area_privativa: '82.43',
+      preco: '600000.00',
+      status: StatusUnidade.RESERVADO,
     });
 
     const emp2 = await ds.getRepository(Empreendimento).save({
@@ -33,7 +43,7 @@ describe('Unidades E2E', () => {
       cidade: 'São José do Rio Preto',
       uf: 'SP',
     });
-      emp2Id = emp2.id;
+    emp2Id = emp2.id;
   });
 
   afterAll(async () => app.close());
@@ -41,16 +51,27 @@ describe('Unidades E2E', () => {
   it('lista paginada com filtros e ordenação', async () => {
     const res = await request(app.getHttpServer())
       .get('/unidades')
-      .query({ page: 1, limit: 10, order: 'asc', cidade: 'Caxias do Sul', status: 'DISPONIVEL' })
+      .query({
+        page: 1,
+        limit: 10,
+        order: 'asc',
+        cidade: 'Caxias do Sul',
+        status: 'DISPONIVEL',
+      })
       .expect(200);
 
     expect(res.body).toMatchObject({
-      page: 1, limit: 10, order: 'asc',
+      page: 1,
+      limit: 10,
+      order: 'asc',
       total: expect.any(Number),
       data: expect.any(Array),
     });
     expect(res.body.data[0]).toEqual(
-      expect.objectContaining({ empreendimentoId: empId, status: 'DISPONIVEL' }),
+      expect.objectContaining({
+        empreendimentoId: empId,
+        status: 'DISPONIVEL',
+      }),
     );
   });
 
@@ -129,32 +150,27 @@ describe('Unidades E2E', () => {
       .send(payload)
       .expect(400);
 
-    expect((res.body.message || '').toLowerCase()).toContain('empreendimentoid');
+    expect((res.body.message || '').toLowerCase()).toContain(
+      'empreendimentoid',
+    );
   });
 
   it('DELETE /unidades/:id → 204 (remove com sucesso)', async () => {
-  const u = await ds.getRepository(Unidade).save({
-    empreendimentoId: empId,
-    torre: 'Z',
-    numero: '999',
-    area_privativa: '10.00',
-    preco: '1000.00',
-    status: StatusUnidade.DISPONIVEL,
+    const u = await ds.getRepository(Unidade).save({
+      empreendimentoId: empId,
+      torre: 'Z',
+      numero: '999',
+      area_privativa: '10.00',
+      preco: '1000.00',
+      status: StatusUnidade.DISPONIVEL,
+    });
+
+    await request(app.getHttpServer()).delete(`/unidades/${u.id}`).expect(204);
+
+    await request(app.getHttpServer()).get(`/unidades/${u.id}`).expect(404);
   });
 
-  await request(app.getHttpServer())
-    .delete(`/unidades/${u.id}`)
-    .expect(204);
-
-  await request(app.getHttpServer())
-    .get(`/unidades/${u.id}`)
-    .expect(404);
-});
-
-it('DELETE /unidades/:id → 404 quando não existe', async () => {
-  await request(app.getHttpServer())
-    .delete('/unidades/999999')
-    .expect(404);
-});
-
+  it('DELETE /unidades/:id → 404 quando não existe', async () => {
+    await request(app.getHttpServer()).delete('/unidades/999999').expect(404);
+  });
 });

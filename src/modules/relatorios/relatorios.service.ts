@@ -39,6 +39,6 @@ export class RelatoriosService {
       .orderBy('total', 'DESC')
       .getRawMany<{ cidade: string; total: string }>();
 
-    return rows.map(r => ({ cidade: r.cidade, total: Number(r.total) }));
+    return rows.map((r) => ({ cidade: r.cidade, total: Number(r.total) }));
   }
 }

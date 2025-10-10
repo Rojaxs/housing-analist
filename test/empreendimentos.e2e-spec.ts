@@ -29,57 +29,59 @@ describe('Empreendimentos E2E', () => {
   });
 
   it('PUT /empreendimentos/:id → 200', async () => {
-  const created = await request(app.getHttpServer())
-    .post('/empreendimentos')
-    .send({ nome: 'Emp PUT', cidade: 'Cidade X', uf: 'RS' })
-    .expect(201);
+    const created = await request(app.getHttpServer())
+      .post('/empreendimentos')
+      .send({ nome: 'Emp PUT', cidade: 'Cidade X', uf: 'RS' })
+      .expect(201);
 
-  const id = created.body.id as number;
+    const id = created.body.id as number;
 
-  const payload = {
-    nome: 'Emp PUT Atualizado',
-    cidade: 'São José do Rio Preto',
-    uf: 'SP',
-  };
+    const payload = {
+      nome: 'Emp PUT Atualizado',
+      cidade: 'São José do Rio Preto',
+      uf: 'SP',
+    };
 
-  const res = await request(app.getHttpServer())
-    .put(`/empreendimentos/${id}`)
-    .send(payload)
-    .expect(200);
+    const res = await request(app.getHttpServer())
+      .put(`/empreendimentos/${id}`)
+      .send(payload)
+      .expect(200);
 
-  expect(res.body).toEqual(expect.objectContaining({ id, ...payload }));
+    expect(res.body).toEqual(expect.objectContaining({ id, ...payload }));
 
-  await request(app.getHttpServer())
-    .put(`/empreendimentos/${id}`)
-    .send(payload)
-    .expect(200);
-});
+    await request(app.getHttpServer())
+      .put(`/empreendimentos/${id}`)
+      .send(payload)
+      .expect(200);
+  });
 
-it('PUT /empreendimentos/:id → 404 quando não existe', async () => {
-  const payload = { nome: 'Inexistente', cidade: 'Cidade Y', uf: 'MG' };
-  await request(app.getHttpServer())
-    .put('/empreendimentos/999999')
-    .send(payload)
-    .expect(404);
-});
+  it('PUT /empreendimentos/:id → 404 quando não existe', async () => {
+    const payload = { nome: 'Inexistente', cidade: 'Cidade Y', uf: 'MG' };
+    await request(app.getHttpServer())
+      .put('/empreendimentos/999999')
+      .send(payload)
+      .expect(404);
+  });
 
-it('PUT /empreendimentos/:id → 400 quando payload é inválido (UF com tamanho errado)', async () => {
-  const created = await request(app.getHttpServer())
-    .post('/empreendimentos')
-    .send({ nome: 'Emp Validação', cidade: 'Cidade Z', uf: 'PR' })
-    .expect(201);
+  it('PUT /empreendimentos/:id → 400 quando payload é inválido (UF com tamanho errado)', async () => {
+    const created = await request(app.getHttpServer())
+      .post('/empreendimentos')
+      .send({ nome: 'Emp Validação', cidade: 'Cidade Z', uf: 'PR' })
+      .expect(201);
 
-  const id = created.body.id as number;
+    const id = created.body.id as number;
 
-  const bad = { nome: 'Qualquer', cidade: 'Outra', uf: 'BRA' };
+    const bad = { nome: 'Qualquer', cidade: 'Outra', uf: 'BRA' };
 
-  const res = await request(app.getHttpServer())
-    .put(`/empreendimentos/${id}`)
-    .send(bad)
-    .expect(400);
+    const res = await request(app.getHttpServer())
+      .put(`/empreendimentos/${id}`)
+      .send(bad)
+      .expect(400);
 
-  expect(Array.isArray(res.body.message) || typeof res.body.message === 'string').toBe(true);
-});
+    expect(
+      Array.isArray(res.body.message) || typeof res.body.message === 'string',
+    ).toBe(true);
+  });
 
   it('DELETE /empreendimentos/:id → 409 quando há unidades vinculadas', async () => {
     const emp = await ds.getRepository(Empreendimento).save({
@@ -100,8 +102,7 @@ it('PUT /empreendimentos/:id → 400 quando payload é inválido (UF com tamanho
       .delete(`/empreendimentos/${emp.id}`)
       .expect(409);
 
-    expect((res.body.message || '').toLowerCase())
-      .toContain('unidades');
+    expect((res.body.message || '').toLowerCase()).toContain('unidades');
   });
 
   it('DELETE /empreendimentos/:id → 204 (sem unidades vinculadas)', async () => {

@@ -2,7 +2,6 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, MinLength } from 'class-validator';
 
 export class RegisterDto {
-
   @IsNotEmpty()
   @ApiProperty({ example: 'Gabriel Rojas' })
   name: string;

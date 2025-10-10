@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Empreendimento } from '../../entities/empreendimento.entity';
 import { Repository } from 'typeorm';
@@ -29,15 +33,19 @@ export class EmpreendimentosService {
     const exists = await this.repo.findOne({ where: { id } });
     if (!exists) throw new NotFoundException('Empreendimento não encontrado.');
 
-    const count = await this.unidades.count({ where: { empreendimentoId: id } });
+    const count = await this.unidades.count({
+      where: { empreendimentoId: id },
+    });
     if (count > 0) {
-      throw new ConflictException('Existem unidades vinculadas a este empreendimento.');
+      throw new ConflictException(
+        'Existem unidades vinculadas a este empreendimento.',
+      );
     }
 
     await this.repo.delete(id);
   }
 
-   async findById(id: number) {
+  async findById(id: number) {
     const unit = await this.repo.findOne({ where: { id } });
     if (!unit) throw new NotFoundException('EMpreendimento não encontrado');
     return unit;

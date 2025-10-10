@@ -17,13 +17,12 @@ export class FavoritosService {
   ) {}
 
   async add(userId: number, unidadeId: number) {
-
     const exists = await this.unidades.exists({ where: { id: unidadeId } });
     if (!exists) throw new NotFoundException('Unidade não encontrada');
 
     try {
       const fav = this.favs.create({ userId, unidadeId });
-      
+
       return await this.favs.save(fav);
     } catch (error: any) {
       if (error?.driverError?.code === 'ER_DUP_ENTRY') {
@@ -36,10 +35,10 @@ export class FavoritosService {
   async remove(userId: number, unidadeId: number) {
     const res = await this.favs.delete({ userId, unidadeId });
     if (!res.affected) throw new NotFoundException('Favorito não encontrado');
-    return { 
+    return {
       code: 204,
-      msg: "Unidade removida dos favoritos"
-     };
+      msg: 'Unidade removida dos favoritos',
+    };
   }
 
   async list(userId: number, dto: ListFavoritosDto) {
