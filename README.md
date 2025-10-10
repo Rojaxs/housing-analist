@@ -5,7 +5,7 @@ API do teste técnico “HousingAnalist”. Fornece autenticação JWT, listagem
 ## Tecnologias
 - **NestJS**
 - **TypeORM** com **MySQL**
-- **Swagger/OpenAPI** (`/docs`)
+- **Swagger/OpenAPI** (`/doc`)
 - **JWT** (login/me) e **bcryptjs**
 - **Jest + Supertest** (E2E) com **Testcontainers** para MySQL
 - **Dockerfile** + **docker-compose**
@@ -34,6 +34,8 @@ API do teste técnico “HousingAnalist”. Fornece autenticação JWT, listagem
 - **Relatórios**
   - `GET /relatorios/contagem-por-status` → `{ DISPONIVEL, RESERVADO, VENDIDO }`
   - `GET /relatorios/por-cidade` → `[{ cidade, total }]`
+- **Swagger**
+  - `/doc`
 
 ---
 
@@ -51,7 +53,7 @@ Crie um arquivo `.env` na raiz:
 ```env
 # Banco
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=3307
 DB_USERNAME=admin
 DB_PASSWORD=admin
 DB_DATABASE=housing_analist
@@ -60,6 +62,8 @@ DB_DATABASE=housing_analist
 JWT_SECRET=troque-este-segredo
 DB_SYNCHRONIZE=false
 DB_LOGGING=false
+```
+---
 
 ## Como rodar com Docker Compose
 
@@ -68,4 +72,39 @@ $ docker compose up -d --build
 # API: http://localhost:3000 | Swagger: /docs
 # MySQL exposto em 3307 (ajuste no compose se necessário)
 ```
+---
+
+## Migrações (TypeORM)
+```bash
+# gerar (exemplo de nome da migração)
+$ npm run migration:generate -- src/migrations/Init
+
+# rodar
+$ npm run migration:run
+```
+---
+
+## Testes
+```bash
+$ npm run test:e2e
+```
+---
+
+## Estrutura
+```bash
+src/
+  entities/           # User, Empreendimento, Unidade, Favorito
+  modules/
+    auth/             # register/login/me + JWT strategy/guard
+    unidades/         # listagem/detalhe + filtros/paginação
+    favoritos/        # add/remove/list usuario
+    relatorios/       # agregações por status e cidade
+  main.ts             # bootstrap + Swagger
+  app.module.ts
+migrations/           # migrations TypeORM
+test/                 # E2E + setup (Testcontainers)
+docker-compose.yml
+Dockerfile
+```
+
 
