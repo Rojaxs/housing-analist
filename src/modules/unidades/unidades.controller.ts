@@ -1,17 +1,23 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
   Param,
+  ParseIntPipe,
   Post,
+  Put,
   Query,
 } from '@nestjs/common';
 import { UnidadesService } from './unidades.service';
 import { CreateUnidadeDto } from './dto/create-unidade.dto';
 import {
+  ApiBadRequestResponse,
   ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
   ApiOkResponse,
   ApiParam,
   ApiQuery,
@@ -19,6 +25,7 @@ import {
 } from '@nestjs/swagger';
 import { ListUnidadesDto } from './dto/list-unidades.dto';
 import { UnidadeExample, UnidadeListExample } from 'src/docs/examples/examples';
+import { UpdateUnidadePutDto } from './dto/update-unidade.dto';
 
 @ApiTags('unidades')
 @Controller('unidades')
@@ -33,6 +40,23 @@ export class UnidadesController {
   })
   create(@Body() dto: CreateUnidadeDto) {
     return this.service.create(dto);
+  }
+
+  @Put(':id')
+  @HttpCode(HttpStatus.OK)
+  @ApiOkResponse({ description: 'Unidade atualizada', content: UnidadeExample })
+  @ApiNotFoundResponse({ description: 'Unidade não encontrada' })
+  @ApiBadRequestResponse({ description: 'Dados inválidos (ex.: empreendimentoId inexistente)'})
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateUnidadePutDto) {
+    return this.service.update(id, dto);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({ description: 'Unidade deletada' })
+  @ApiNotFoundResponse({ description: 'Unidade não encontrada' })
+  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.service.remove(id);
   }
 
   @Get()

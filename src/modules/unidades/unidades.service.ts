@@ -9,11 +9,12 @@ import { Unidade } from '../../entities/unidade.entity';
 import { Repository } from 'typeorm';
 import { CreateUnidadeDto } from './dto/create-unidade.dto';
 import { ListUnidadesDto } from './dto/list-unidades.dto';
+import { UpdateUnidadePutDto } from './dto/update-unidade.dto';
 
 @Injectable()
 export class UnidadesService {
   constructor(
-    @InjectRepository(Unidade) private readonly unidades: Repository<Unidade>,
+    @InjectRepository(Unidade) private readonly repo: Repository<Unidade>,
     @InjectRepository(Empreendimento)
     private readonly emps: Repository<Empreendimento>,
   ) {}
@@ -24,11 +25,32 @@ export class UnidadesService {
     });
     if (!emp) throw new BadRequestException('Empreendimento não encontrado');
 
-    const model = this.unidades.create({
+    const model = this.repo.create({
       ...dto,
     });
 
-    return this.unidades.save(model);
+    return this.repo.save(model);
+  }
+
+  async update(id: number, dto: UpdateUnidadePutDto) {
+    const entity = await this.repo.preload({ id, ...dto });
+    if (!entity) throw new NotFoundException('Unidade não encontrada.');
+
+    try {
+      return await this.repo.save(entity);
+    } catch (e: any) {
+      if (e?.code === 'ER_NO_REFERENCED_ROW_2' || e?.code === 'ER_ROW_IS_REFERENCED_2') {
+        throw new BadRequestException('empreendimentoId inválido.');
+      }
+      throw e;
+    }
+  }
+
+  async remove(id: number): Promise<void> {
+    const exists = await this.repo.findOne({ where: { id } });
+    if (!exists) throw new NotFoundException('Unidade não encontrada.');
+
+    await this.repo.delete(id);
   }
 
   async list(dto: ListUnidadesDto) {
@@ -38,7 +60,7 @@ export class UnidadesService {
     const skip = (page - 1) * limit;
     const order: 'ASC' | 'DESC' = (dto.order ?? 'asc').toUpperCase() as any;
 
-    const qb = this.unidades
+    const qb = this.repo
       .createQueryBuilder('u')
       .leftJoinAndSelect('u.empreendimento', 'e');
 
@@ -65,7 +87,7 @@ export class UnidadesService {
   }
 
   async findById(id: number) {
-    const unit = await this.unidades.findOne({ where: { id } });
+    const unit = await this.repo.findOne({ where: { id } });
     if (!unit) throw new NotFoundException('Unidade não encontrada');
     return unit;
   }

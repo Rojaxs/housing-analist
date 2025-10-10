@@ -41,7 +41,7 @@ export class FavoritosController {
   @HttpCode(HttpStatus.OK)
   @ApiGoneResponse({
     description: "Favorito removido",
-    schema: { example: { code: 200, msg: 'Unidade removida dos favoritos'}}
+    schema: { example: { code: 204, msg: 'Unidade removida dos favoritos'}}
   })
   remove(@Param('unidadeId', ParseIntPipe) unidadeId: number, @Req() req: any) {
     const userId = req.user.sub;

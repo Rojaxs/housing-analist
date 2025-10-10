@@ -17,9 +17,16 @@ API do teste técnico “HousingAnalist”. Fornece autenticação JWT, listagem
   - `POST /auth/register` — cria usuário (nome, email, senha)
   - `POST /auth/login` — retorna `access_token (JWT)`
   - `GET  /auth/me` — perfil do usuário autenticado (Bearer)
+- **Empreendimentos**
+  - `POST /empreendimentos` — Cria o empreendimento
+  - `PUT /empreendimentos/:id` — atualiza o empreendimento
+  - `DELETE /empreendimentos/:id` — deleta o empreendimento
 - **Unidades**
+  - `POST /unidades` — cria a unidade vinculada a um empreendimento
   - `GET /unidades` — filtros: `status, precoMin, precoMax, cidade, empreendimentoId` + `page/limit` + `order=asc|desc`
-  - `GET /unidades/:id` — detalhes
+  - `GET /unidades/:id` — detalhes de uma única unidade
+  - `PUT /unidades/:id` — atualiza a unidade 
+  - `DELETE /unidades/:id` — deleta a unidade 
 - **Favoritos**
   - `POST /favoritos` `{"unidadeId"}` — adiciona
   - `DELETE /favoritos/:unidadeId` — remove

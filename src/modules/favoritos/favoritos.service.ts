@@ -37,7 +37,7 @@ export class FavoritosService {
     const res = await this.favs.delete({ userId, unidadeId });
     if (!res.affected) throw new NotFoundException('Favorito não encontrado');
     return { 
-      code: 200,
+      code: 204,
       msg: "Unidade removida dos favoritos"
      };
   }
